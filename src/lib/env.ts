@@ -10,6 +10,7 @@ export function need(name: string): string {
 export const env = {
   appUrl: () => process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   supabaseUrl: () => need("NEXT_PUBLIC_SUPABASE_URL"),
-  supabaseAnon: () => need("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
-  supabaseService: () => need("SUPABASE_SERVICE_ROLE_KEY"),
+  // Vercel↔Supabase integration sets the new key names (publishable/secret); legacy anon/service_role also work
+  supabaseAnon: () => process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? need("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"),
+  supabaseService: () => process.env.SUPABASE_SERVICE_ROLE_KEY ?? need("SUPABASE_SECRET_KEY"),
 };
