@@ -12,6 +12,11 @@ const compat = new FlatCompat({
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
+    // Vapi/Stripe webhook payloads and DB rows (no generated types yet) are untyped JSON.
+    // Inputs are validated at runtime instead; keep this a warning, not an error.
+    rules: { "@typescript-eslint/no-explicit-any": "warn" },
+  },
+  {
     ignores: [
       "node_modules/**",
       ".next/**",
