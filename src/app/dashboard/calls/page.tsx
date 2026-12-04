@@ -13,7 +13,17 @@ export default async function Calls() {
     <div>
       <PageHeader title="Anrufe" desc="Alle Gespräche der Assistentin. Nummern sind in der Liste gekürzt." />
       {!data?.length ? <Empty title="Noch keine Anrufe" /> : (
-        <Card className="overflow-x-auto p-0">
+        <>
+        <ul className="space-y-2 md:hidden">{data.map((c) => (
+          <li key={c.id}><Link href={`/dashboard/calls/${c.id}`} className="flex items-center justify-between rounded-xl border border-zinc-200 bg-white p-3 active:bg-zinc-50">
+            <div>
+              <p className="text-sm font-medium">{maskPhone(c.caller_phone)} {c.is_test && <Badge>Test</Badge>}</p>
+              <p className="text-xs text-zinc-500">{fmtDateTime(c.started_at ?? c.created_at)} · {fmtDuration(c.duration_sec)} · {(c.detected_languages ?? []).join(", ").toUpperCase() || "–"}</p>
+            </div>
+            {c.outcome ? <Badge tone={OUTCOME[c.outcome][1]}>{OUTCOME[c.outcome][0]}</Badge> : <Badge tone="amber">Läuft</Badge>}
+          </Link></li>
+        ))}</ul>
+        <Card className="hidden overflow-x-auto p-0 md:block">
           <table className="w-full text-sm">
             <thead className="bg-zinc-50 text-left text-zinc-500"><tr><th className="p-3">Zeit</th><th>Anrufer</th><th>Dauer</th><th>Sprache</th><th>Ergebnis</th><th></th></tr></thead>
             <tbody>{data.map((c) => (
@@ -27,6 +37,7 @@ export default async function Calls() {
             ))}</tbody>
           </table>
         </Card>
+        </>
       )}
     </div>
   );
