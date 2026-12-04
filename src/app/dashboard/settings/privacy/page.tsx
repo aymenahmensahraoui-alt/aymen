@@ -16,9 +16,9 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
             <Checkbox name="recording_enabled" defaultChecked={s!.recording_enabled} label="Gespräche aufnehmen (Audio). Anrufer werden am Anfang informiert und können widersprechen." />
             <Notice tone="amber">Aufnahmen ohne Einwilligung können in Deutschland strafbar sein (§ 201 StGB). Standard ist deshalb „aus“ – der Gesprächsverlauf als Text reicht meist. Bitte vor dem Einschalten rechtlich prüfen lassen.</Notice>
             <div className="grid gap-4 sm:grid-cols-3">
-              <Field label="Gesprächsverlauf (Tage)"><Input type="number" name="transcript_days" min={1} max={730} defaultValue={s!.transcript_retention_days} /></Field>
+              <Field label="Verlauf (Tage)"><Input type="number" name="transcript_days" min={1} max={730} defaultValue={s!.transcript_retention_days} /></Field>
               <Field label="Aufnahmen (Tage)"><Input type="number" name="recording_days" min={1} max={365} defaultValue={s!.recording_retention_days} /></Field>
-              <Field label="Bestellungen/Reservierungen (Tage)"><Input type="number" name="data_days" min={30} max={3650} defaultValue={s!.data_retention_days} /></Field>
+              <Field label="Bestellungen (Tage)"><Input type="number" name="data_days" min={30} max={3650} defaultValue={s!.data_retention_days} /></Field>
             </div>
             <Submit>Speichern</Submit>
           </form>

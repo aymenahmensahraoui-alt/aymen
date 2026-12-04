@@ -252,7 +252,7 @@ export async function requestNumber(formData: FormData) {
     status: "pending_regulatory",
     request: {
       mode,
-      area_code: str(formData, "area_code").replace(/\D/g, "").slice(0, 6),
+      area_code: str(formData, "area_code").replace(/\D/g, "").replace(/^0+/, "").slice(0, 6),
       operator: str(formData, "operator") || null,
       address: { street: str(formData, "street"), zip: str(formData, "zip"), city: str(formData, "city"), business: str(formData, "business") },
       requested_at: new Date().toISOString(),
