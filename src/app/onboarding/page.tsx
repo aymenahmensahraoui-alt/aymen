@@ -31,7 +31,11 @@ export default async function Onboarding({ searchParams }: { searchParams: Promi
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
       <div className="mb-8 flex items-center justify-between"><Logo href="/dashboard" /><Link href="/dashboard" className="text-sm text-zinc-500">Später fortsetzen</Link></div>
-      <ol className="mb-8 grid grid-cols-5 gap-2">
+      <div className="mb-6 sm:hidden">
+        <p className="text-sm font-medium">Schritt {step} von 5: {STEPS[step - 1]}</p>
+        <div className="mt-2 h-2 rounded bg-zinc-200"><div className="h-2 rounded bg-emerald-600" style={{ width: `${step * 20}%` }} /></div>
+      </div>
+      <ol className="mb-8 hidden grid-cols-5 gap-2 sm:grid">
         {STEPS.map((s, i) => {
           const n = i + 1;
           const reachable = n <= maxStep;

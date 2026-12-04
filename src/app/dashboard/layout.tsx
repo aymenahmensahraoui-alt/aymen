@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/supabase/server";
 import { Logo } from "@/components/logo";
 import { NavLink } from "@/components/nav-link";
+import { BottomNav } from "@/components/bottom-nav";
 import { Notice } from "@/components/ui";
 import { serviceAllowed } from "@/lib/domain/plans";
 
@@ -20,13 +21,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
 
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="border-b border-zinc-200 bg-white p-4 md:w-60 md:border-b-0 md:border-r">
+      <aside className="sticky top-0 z-30 flex items-center justify-between border-b border-zinc-200 bg-white/95 px-4 py-3 backdrop-blur md:static md:block md:w-60 md:border-b-0 md:border-r md:p-4">
         <Logo href="/dashboard" />
-        <p className="mt-3 truncate text-xs text-zinc-500">{restaurant.name}</p>
-        <nav className="mt-4 flex gap-1 overflow-x-auto md:block md:space-y-1">{NAV.map(([h, l]) => <NavLink key={h} href={h}>{l}</NavLink>)}</nav>
+        <p className="truncate text-xs text-zinc-500 md:mt-3">{restaurant.name}</p>
+        <nav className="mt-4 hidden md:block md:space-y-1">{NAV.map(([h, l]) => <NavLink key={h} href={h}>{l}</NavLink>)}</nav>
         {profile?.role === "admin" && <Link href="/admin" className="mt-4 block px-3 text-xs text-zinc-400 hover:text-zinc-700">Admin →</Link>}
       </aside>
-      <main className="flex-1 p-4 md:p-8">
+      <main className="flex-1 p-4 pb-24 md:p-8">
         {restaurant.onboarding_step < 5 && (
           <div className="mb-4"><Notice tone="blue">Einrichtung noch nicht fertig – <Link className="font-medium underline" href="/onboarding">jetzt fortsetzen</Link>.</Notice></div>
         )}
@@ -38,6 +39,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         )}
         {children}
       </main>
+      <BottomNav />
     </div>
   );
 }

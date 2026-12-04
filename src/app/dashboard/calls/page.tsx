@@ -3,10 +3,8 @@ import { getSession } from "@/lib/supabase/server";
 import { Badge, Card, Empty, PageHeader } from "@/components/ui";
 import { fmtDateTime, fmtDuration } from "@/lib/utils";
 import { maskPhone } from "@/lib/domain/phone";
+import { OUTCOME } from "@/lib/outcome";
 
-export const OUTCOME: Record<string, [string, "green" | "blue" | "amber" | "gray" | "red"]> = {
-  order: ["Bestellung", "green"], reservation: ["Reservierung", "blue"], info: ["Auskunft", "gray"], transfer: ["Weitergeleitet", "amber"], abandoned: ["Abgebrochen", "gray"], failed: ["Fehler", "red"],
-};
 
 export default async function Calls() {
   const { sb, restaurant } = await getSession();

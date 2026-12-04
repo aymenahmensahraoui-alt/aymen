@@ -15,22 +15,22 @@ const features = [
 export default function Home() {
   return (
     <div>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6 sm:py-5">
         <Logo />
         <nav className="flex items-center gap-2">
-          <Link href="/login" className={buttonVariants({ variant: "ghost" })}>Anmelden</Link>
-          <Link href="/signup" className={buttonVariants()}>{TRIAL_DAYS} Tage testen</Link>
+          <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>Anmelden</Link>
+          <Link href="/signup" className={buttonVariants({ size: "sm", className: "hidden sm:inline-flex" })}>{TRIAL_DAYS} Tage testen</Link>
         </nav>
       </header>
 
-      <section className="mx-auto max-w-6xl px-6 pb-16 pt-10 text-center">
+      <section className="mx-auto max-w-6xl px-5 pb-16 pt-6 text-center sm:px-6 sm:pt-10">
         <p className="mb-3 inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-800">KI-Telefonassistentin für Restaurants</p>
-        <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl">Jeder Anruf wird angenommen. Auch wenn die Küche brennt.</h1>
+        <h1 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-zinc-900 sm:text-5xl">Jeder Anruf wird angenommen. Auch wenn die Küche brennt.</h1>
         <p className="mx-auto mt-4 max-w-2xl text-lg text-zinc-600">
           Ihre digitale Mitarbeiterin nimmt Bestellungen und Reservierungen entgegen und beantwortet Fragen – in fünf Sprachen, 24/7.
           Einrichtung in wenigen Minuten, ohne Technik-Kenntnisse.
         </p>
-        <div className="mt-8 flex justify-center gap-3">
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
           <Link href="/signup" className={buttonVariants({ size: "lg" })}>Kostenlos testen</Link>
           <a href="#preise" className={buttonVariants({ size: "lg", variant: "outline" })}>Preise ansehen</a>
         </div>

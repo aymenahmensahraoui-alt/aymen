@@ -4,7 +4,7 @@ import { getSession } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { Badge, Card, PageHeader } from "@/components/ui";
 import { fmtDateTime, fmtDuration } from "@/lib/utils";
-import { OUTCOME } from "../page";
+import { OUTCOME } from "@/lib/outcome";
 
 export default async function CallDetail({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
