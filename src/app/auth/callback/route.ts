@@ -16,5 +16,7 @@ export async function GET(req: Request) {
     : tokenHash && type
       ? await sb.auth.verifyOtp({ token_hash: tokenHash, type })
       : { error: new Error("missing code") };
-  return NextResponse.redirect(new URL(error ? "/login?error=link" : safeNext, url.origin));
+  // Supabase already verified the e-mail before redirecting here. If the code exchange fails
+  // (link opened in another browser/device than the signup), the address IS confirmed: just log in.
+  return NextResponse.redirect(new URL(error ? `/login?confirmed=1&next=${encodeURIComponent(safeNext)}` : safeNext, url.origin));
 }

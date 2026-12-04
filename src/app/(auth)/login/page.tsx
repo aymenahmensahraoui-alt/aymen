@@ -15,9 +15,18 @@ function LoginForm() {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     setBusy(true);
-    const { error } = await supabaseBrowser().auth.signInWithPassword({ email: String(f.get("email")).trim(), password: String(f.get("password")) });
+    const { error } = await supabaseBrowser().auth.signInWithPassword({ email: String(f.get("email")).trim().toLowerCase(), password: String(f.get("password")) });
     setBusy(false);
-    if (error) return setError("E-Mail oder Passwort ist falsch, oder die E-Mail ist noch nicht bestätigt.");
+    if (error) {
+      // show the real reason (codes from Supabase Auth) instead of one generic sentence
+      const byCode: Record<string, string> = {
+        invalid_credentials: "Passwort falsch (oder kein Konto mit dieser E-Mail). Tipp: „Passwort vergessen?“ nutzen.",
+        email_not_confirmed: "Bitte zuerst den Link in der Bestätigungs-E-Mail öffnen.",
+        over_request_rate_limit: "Zu viele Versuche. Bitte eine Minute warten.",
+        user_banned: "Dieses Konto ist gesperrt.",
+      };
+      return setError(byCode[error.code ?? ""] ?? `Anmeldung fehlgeschlagen: ${error.message}`);
+    }
     const next = params.get("next");
     router.push(next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard");
     router.refresh();
@@ -26,6 +35,7 @@ function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <h1 className="text-xl font-semibold">Anmelden</h1>
+      {params.get("confirmed") && <Notice tone="green">E-Mail bestätigt ✓ Bitte jetzt mit Ihrem Passwort anmelden.</Notice>}
       <Field label="E-Mail"><Input name="email" type="email" required autoComplete="email" /></Field>
       <Field label="Passwort"><Input name="password" type="password" required autoComplete="current-password" /></Field>
       {error && <Notice tone="red">{error}</Notice>}
