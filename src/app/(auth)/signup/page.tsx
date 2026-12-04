@@ -35,6 +35,8 @@ export default function SignupPage() {
     });
     setBusy(false);
     // Generic message on "already registered" so we don't reveal which emails exist
+    if (error?.code === "over_email_send_rate_limit")
+      return setError("Gerade wurden zu viele E-Mails verschickt. Bitte in ca. 1 Stunde erneut versuchen.");
     if (error && !/registered|exists/i.test(error.message)) return setError(error.message);
     if (data?.session) return router.push("/onboarding");
     setSent(true);
