@@ -5,6 +5,8 @@
  * (Vapi sync, account deletion) use the admin client, always scoped to the user's own restaurant id.
  */
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { dispatchOutbox } from "@/lib/ghl";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { getSession } from "@/lib/supabase/server";
@@ -230,6 +232,7 @@ export async function setOrderStatus(formData: FormData) {
   const { sb, restaurant } = await requireRestaurant();
   const status = z.enum(["new", "accepted", "ready", "completed", "cancelled"]).parse(str(formData, "status"));
   await sb.from("orders").update({ status }).eq("id", str(formData, "id")).eq("restaurant_id", restaurant.id);
+  if (status === "ready") after(() => dispatchOutbox(supabaseAdmin()).catch(() => {})); // "Ihre Bestellung ist fertig" SMS
   revalidatePath("/dashboard/orders");
 }
 export async function setReservationStatus(formData: FormData) {

@@ -1,8 +1,8 @@
 {
   "regions": ["fra1"],
   "crons": [
-    { "path": "/api/cron/outbox", "schedule": "* * * * *" },
-    { "path": "/api/cron/usage", "schedule": "0 * * * *" },
+    { "path": "/api/cron/outbox", "schedule": "0 4 * * *" },
+    { "path": "/api/cron/usage", "schedule": "30 4 * * *" },
     { "path": "/api/cron/retention", "schedule": "15 2 * * *" }
   ]
 }

@@ -2,7 +2,8 @@
  * Single Server URL for Vapi: assistant-request, tool-calls, status-update, end-of-call-report.
  * 1) verify signature on the RAW body  2) handle  3) answer fast (tool p95 target < 800 ms).
  */
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
+import { dispatchOutbox } from "@/lib/ghl";
 import { verifyVapiRequest } from "@/lib/vapi/verify";
 import { handleVapiMessage } from "@/lib/vapi/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
@@ -34,6 +35,8 @@ export async function POST(req: Request) {
   }
   try {
     const out = await handleVapiMessage(supabaseAdmin(), body as Record<string, unknown>, { storeRecording });
+    // send queued WhatsApp/SMS right after answering Vapi (never delays the live call)
+    after(() => dispatchOutbox(supabaseAdmin()).catch((e) => console.error("[outbox]", e.message)));
     return NextResponse.json(out);
   } catch (e) {
     console.error("[vapi server]", (e as Error).message);
